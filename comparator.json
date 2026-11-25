@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture72.conjecture72"
+  ],
+  "definition_names": [
+    "SimpleGraph.largestInducedTreeSize",
+    "SimpleGraph.indepNeighborsCard",
+    "SimpleGraph.averageEccentricity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

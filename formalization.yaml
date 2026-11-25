@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 72 is false (a 19-vertex counterexample)"
+  description: >-
+    A Lean 4 disproof of Written on the Wall II Conjecture 72 of Graffiti.pc, which asserts
+    tree(G) ≥ ⌈ecc_avg(G) + max_v λ(v)/3⌉ for every finite simple connected graph G, where tree(G)
+    is the order of a largest induced tree, ecc_avg(G) the average eccentricity and λ(v) the
+    independence number of the neighbourhood of v. The counterexample has 19 vertices: two
+    4-cycles through a common vertex, one of whose far vertices is replaced by a clique of 13
+    twins. Its eccentricities sum to 70, max_v λ(v) = 4 and tree(G) = 5, so the bound would be
+    ⌈70/19 + 4/3⌉ = 6. The statement is the negation of the Formal Conjectures statement.
+  authors:
+    - name: "8xp4jtb47i5h"
+      github: "8xp4jtb47i5h"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "8xp4jtb47i5h"
+      github: "8xp4jtb47i5h"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C12", "05C05", "05C69"]
+
+sources:
+  - title: "Written on the Wall II: Conjectures of Graffiti.pc, Conjecture 72"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "WOWII-72"
+    type: "web conjecture list"
+    location: "http://cms.uhd.edu/faculty/delavinae/research/wowII/open.html"
+    relationship: "formalizes"
+    note: "Conjecture 72 (4 April 2004). This project formalizes the negation of its Formal Conjectures reading."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "An unbounded deficit in Written on the Wall II Conjecture 72"
+    authors:
+      - "Jonas J. Gebendorfer"
+    id: "https://github.com/google-deepmind/formal-conjectures/issues/7662"
+    type: "preprint"
+    location: "https://github.com/user-attachments/files/34088406/Gebendorfer_WOWII72.pdf"
+    relationship: "adapts"
+    note: >-
+      Manuscript of 28 October 2026 giving a 31-vertex counterexample and an infinite family.
+      The 19-vertex witness here adapts its idea of replacing a vertex of maximal eccentricity by
+      a clique of twins, applied to a different 7-vertex core found by exhaustive search. The
+      manuscript's own witness is not used.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "WOWII Conjecture 72: Two induced trees pin down tree(G)"
+    authors:
+      - "VibeMathed"
+    id: "https://vibemathed.com/problem/wowii-conjecture-72-two-induced-trees-pin-down-tree-g"
+    type: "web post"
+    location: "https://vibemathed.com/problem/wowii-conjecture-72-two-induced-trees-pin-down-tree-g"
+    relationship: "background"
+    note: "Public record of 17 August 2026, cited by the manuscript above as an earlier report that this reading of the conjecture is false. It was not consulted directly."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: WrittenOnTheWallII/GraphConjecture72.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "google-deepmind/formal-conjectures@9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/WrittenOnTheWallII/GraphConjecture72.lean"
+    relationship: "other"
+    note: >-
+      Source of the Lean statement, whose negation is proved, and of the definitions
+      largestInducedTreeSize (FormalConjecturesForMathlib/Combinatorics/SimpleGraph/LargestInducedTree.lean),
+      indepNeighborsCard (Independence.lean) and averageEccentricity (Eccentricity.lean), copied
+      verbatim under the Apache License 2.0. The statement there carries no proof.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete: the negation of the Formal Conjectures statement is proved, with no sorry and only
+    the standard axioms. The section variables of that statement (α : Type*, Fintype, DecidableEq,
+    Nontrivial) become explicit binders with α : Type. Not formalized: the computer searches
+    reported in the README and the manuscript's infinite family.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent working in a local shell with Lean 4, Lake and Mathlib. It searched all connected
+        graphs on at most 11 vertices with nauty geng and a C checker, found the 7-vertex core and
+        the twin blow-up, confirmed the invariants with an independent Python brute force, and
+        wrote and repaired the Lean code by compiling it repeatedly.
+      cost:
+        wall_time: "about two hours"
+        spend_usd: "subscription-based"
+        hardware: "local machine (8 cores, 64 GB RAM)"
+      prompting_notes: >-
+        The human asked the agent to pick a suitable problem for a Palomar submission and to
+        proceed autonomously.
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean code was written by the AI agent under the direction of the responsible maintainer.
+    Correctness rests on the Lean kernel and Comparator; no human has reviewed the proof line by
+    line.
+
+fidelity:
+  divergences: >-
+    None known. The statement is the negation of the Formal Conjectures statement, with its
+    section variables as explicit binders and α : Type instead of a universe-polymorphic type,
+    as in other registered disproofs of this collection.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement was compared character by character with the Formal Conjectures file, and the
+    definitions with its library. The invariants of the counterexample were confirmed by two
+    independent programs (a C checker and a Python brute force over all 27132 six-vertex
+    subsets). No independent human mathematical review has been performed.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture72"
+  statements:
+    - source: "WOWII Conjecture 72"
+      lean: "WrittenOnTheWallII.GraphConjecture72.conjecture72"
+      module: "Challenge"
+      status: "proved"
+      note: "The negation of the Formal Conjectures statement: some connected graph violates the bound."
+
+acknowledgements: >-
+  Mathlib; the Formal Conjectures project for the statement and definitions; nauty (geng) for the
+  graph enumeration; Palomar's starter template.
