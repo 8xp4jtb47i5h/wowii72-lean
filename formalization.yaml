@@ -73,7 +73,15 @@ sources:
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/7666"
+    relationship: "independent"
+    note: >-
+      An earlier Lean 4 disproof of the same Formal Conjectures statement by J. J. Gebendorfer
+      (pull request opened 28 October 2026; certificate at
+      https://github.com/RhudeJJJJ/formal-conjectures/blob/83fe1c1cd889d6b0635d8ca56e87072db2644bda/Proofs/WOWII72/Full.lean),
+      using the 31-vertex graph of the manuscript. It was not consulted for this project, which
+      uses a different 19-vertex witness.
 
 status:
   scope: >-

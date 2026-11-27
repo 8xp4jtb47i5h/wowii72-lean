@@ -31,6 +31,10 @@ maximal eccentricity by a clique of twins, which changes neither the eccentricit
 independence numbers, nor the largest induced tree. The 7-vertex core with two 4-cycles was found
 by an exhaustive computer search.
 
+An earlier Lean 4 disproof with the 31-vertex graph, by J. J. Gebendorfer, is in
+[Formal Conjectures pull request #7666](https://github.com/google-deepmind/formal-conjectures/pull/7666).
+This repository was written independently of it.
+
 ## The proof
 
 1. `G` is connected: every vertex is within distance two of `c`.
