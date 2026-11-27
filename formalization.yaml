@@ -12,11 +12,11 @@ project:
     twins. Its eccentricities sum to 70, max_v λ(v) = 4 and tree(G) = 5, so the bound would be
     ⌈70/19 + 4/3⌉ = 6. The statement is the negation of the Formal Conjectures statement.
   authors:
-    - name: "8xp4jtb47i5h"
+    - name: "Alexander Wilms"
       github: "8xp4jtb47i5h"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "8xp4jtb47i5h"
+    - name: "Alexander Wilms"
       github: "8xp4jtb47i5h"
 
 classification:
